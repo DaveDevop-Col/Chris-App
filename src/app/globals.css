@@ -886,3 +886,8 @@ img {
     transition-duration: 0.01ms !important;
   }
 }
+/* Escritorio: el encabezado va primero y luego la barra de pestanas */
+@media (min-width: 720px) {
+  .app-header { order: -2; }
+}
+

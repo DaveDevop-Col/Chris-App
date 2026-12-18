@@ -50,7 +50,7 @@ export default function NuevaCompra(
   if (mostrando && !pregunta) {
     return (
       <div className='tarjeta'>
-        <p>¿Vas a registrar mÁs de un producto?</p>
+        <p>¿Vas a registrar más de un producto?</p>
         <div className='formulario__acciones'>
           <button
             className='boton boton--primario'
@@ -80,7 +80,7 @@ export default function NuevaCompra(
   if (mostrando && !pregunta) {
     return (
       <div className='tarjeta'>
-        <p>¿Vas a registrar mÁs de un producto?</p>
+        <p>¿Vas a registrar más de un producto?</p>
         <div className='formulario__acciones'>
           <button
             className='boton boton--primario'

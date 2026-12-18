@@ -22,13 +22,11 @@ export default function CuentasClient() {
       setCargando(true)
       const data = await listarComprasCerradasPendientes()
       setCompras(data)
-      const ids = Array.from(new Set([user?.id, ...(data.map((c) => c.user_id))].filter(Boolean) as string[]))
-      if (ids.length > 0) {
-        const { data: p } = await supabase.from('profiles').select('id,nombre').in('id', ids)
-        const map: Record<string, string> = {}
-        p?.forEach((x: any) => (map[x.id] = x.nombre))
-        setPerfiles(map)
-      }
+      const { data: p, error: errPerfiles } = await supabase.from('profiles').select('id,nombre')
+      if (errPerfiles) throw new Error(errPerfiles.message)
+      const map: Record<string, string> = {}
+      p?.forEach((x: any) => (map[x.id] = x.nombre))
+      setPerfiles(map)
     } catch (e) {
       console.error(e)
       setError(e instanceof Error ? e.message : 'Error')
@@ -43,8 +41,8 @@ export default function CuentasClient() {
 
   const usuarioId = user?.id
   const otroId = (Object.keys(perfiles).find((id) => id !== usuarioId)) || ''
-  const usuarioNombre = (perfil?.nombre || perfiles[usuarioId || ''] || '').split(' ')[0]
-  const otroNombre = (perfiles[otroId] || '').split(' ')[0]
+  const usuarioNombre = (perfil?.nombre || perfiles[usuarioId || ''] || '').split(' ')[0] || 'usted'
+  const otroNombre = (perfiles[otroId] || '').split(' ')[0] || 'la otra persona'
   const misPendientes = compras.filter((c) => c.user_id === usuarioId).reduce((s, c) => s + c.total, 0)
   const pendientesOtro = compras.filter((c) => c.user_id === otroId).reduce((s, c) => s + c.total, 0)
   const saldoNeto = (misPendientes - pendientesOtro) / 2
